@@ -1,0 +1,285 @@
+/* Reset CSS Dasar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f4f4f4;
+    color: #271414;
+}
+
+/* --- HEADER / NAVIGASI --- */
+.header {
+    background-color: #ffffff;
+    color: #333;
+    padding: 15px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+    font-size: 1.8em;
+    font-weight: 700;
+    color: #FF5733;
+}
+
+.navbar a {
+    color: #555;
+    text-decoration: none;
+    margin-left: 25px;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.navbar a:hover {
+    color: #FF5733;
+}
+
+.cart {
+    font-weight: 600;
+    color: #FF5733;
+    cursor: pointer;
+}
+
+/* --- HERO SECTION --- */
+.hero {
+    background-color: #333;
+    color: #ffffff;
+    text-align: center;
+    padding: 100px 20px;
+    margin-bottom: 30px;
+}
+
+.hero h1 {
+    font-size: 3em;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+}
+
+.cta-button {
+    display: inline-block;
+    background-color: #5c4742;
+    color: white;
+    padding: 12px 15px;
+    text-decoration: none;
+    border-radius: 15px;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.cta-button:hover {
+    background-color: #121211;
+}
+
+/* --- PRODUK LIST (GRID 3 KOLOM RAPI) --- */
+.produk-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px 50px;
+    
+    /* PENTING: MENGGUNAKAN FLEXBOX */
+    display: flex; 
+    flex-wrap: wrap; 
+    /* Gunakan space-between agar ada jarak yang seragam di antara 3 kolom */
+    justify-content: space-between; 
+}
+
+.produk-container h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 2em;
+    color: #FF5733;
+    width: 100%; /* H2 mengambil lebar penuh di atas grid */
+}
+
+.produk-card {
+    background-color: rgb(255, 255, 255);
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    
+    /* KALKULASI UNTUK 3 KOLOM DENGAN JARAK DI TENGAH */
+    /* width 33.33% - margin agar ada ruang antar kartu */
+    width: calc(33.33% - 15px); 
+    margin: 10px 0; /* Margin atas/bawah */
+    
+    /* PENTING: FLEXBOX UNTUK KONTEN KARTU AGAR TINGGI SERAGAM */
+    display: flex;
+    flex-direction: column; 
+    justify-content: space-between; 
+    
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
+    transition: transform 0.3s;
+}
+
+.produk-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+.produk-card img {
+    max-width: 100%;
+    /* PENTING: TINGGI TETAP AGAR KARTU SERAGAM */
+    height: 400px; 
+    object-fit: contain; /* Menggunakan 'contain' agar gambar tidak terpotong */
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.produk-card h3 {
+    font-size: 1.3em;
+    margin-bottom: 10px;
+}
+
+.harga {
+    color: #28a745; 
+    font-size: 1.3em;
+    font-weight: 300;
+    margin-bottom: 15px;
+}
+
+.deskripsi {
+    font-size: 0.9em;
+    color: #666;
+    margin-bottom: 15px;
+    flex-grow: 1; /* Deskripsi menggunakan ruang yang tersisa */
+}
+
+.tombol-beli {
+    background-color: #FF5733;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 300;
+    transition: background-color 0.3s;
+    margin-top: auto; /* Tombol selalu di bagian bawah kartu */
+}
+
+.tombol-beli:hover {
+    background-color: #000000;
+}
+
+/* --- FOOTER --- */
+.footer {
+    background-color: #cb0303;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 50px;
+}
+
+/* --- STYLE LENGKAP UNTUK MODAL KERANJANG BELANJA --- */
+
+#keranjang-modal {
+    display: none; 
+    position: fixed; 
+    z-index: 100; 
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(246, 4, 4, 0.6); 
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 5% auto; 
+    padding: 30px;
+    border: 1px solid #ddd;
+    width: 90%; 
+    max-width: 650px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(13, 13, 13, 0.4);
+    animation-name: animatetop;
+    animation-duration: 0.4s;
+}
+
+@keyframes animatetop {
+    from {top: -300px; opacity: 0} 
+    to {top: 0; opacity: 1}
+}
+
+.close-button {
+    color: #e0dddd;
+    float: right;
+    font-size: 32px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: #333;
+}
+
+#keranjang-list {
+    max-height: 350px;
+    overflow-y: auto; 
+    padding-right: 15px;
+    margin-top: 15px;
+}
+
+.keranjang-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Untuk meratakan item dan harga */
+    padding: 15px 0;
+    border-bottom: 1px dashed #eee;
+}
+
+.keranjang-item img {
+    width: 60px; 
+    height: 60px;
+    object-fit: cover;
+    margin-right: 20px;
+    border-radius: 5px;
+}
+
+.item-info {
+    flex-grow: 1;
+    text-align: left;
+}
+
+.item-harga {
+    font-weight: 700;
+    color: #FF5733;
+    /* PENTING: Dihapus 'text-align: right;' agar sejalan dengan flexbox */
+}
+
+.total-harga {
+    font-size: 1.6em;
+    font-weight: 700;
+    margin-top: 25px;
+    text-align: right;
+}
+
+.checkout-button {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+    transition: background-color 0.3s;
+}
+
+.checkout-button:hover {
+    background-color: #1e7e34;
+}
